@@ -1,0 +1,47 @@
+{
+    "version": "1.0.1",
+    "description": "A Rust-native neoterminal with persistent sessions, blocks and command lenses",
+    "homepage": "https://stencil.so/tern",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://build.stencil.so/d/tern/20261220-234644-5803524/Tern-1.0.1-windows-x86_64.zip",
+            "hash": "f032313b66b5f077ed94799463408411710fc20b4e40241dfde5e30527122ac0"
+        },
+        "arm64": {
+            "url": "https://build.stencil.so/d/tern/20261220-234644-5803524/Tern-1.0.1-windows-arm64.zip",
+            "hash": "12355170c74be1b30548c2a914565ed358d3df76361270f0767a1c1d7ee9d9ae"
+        }
+    },
+    "extract_dir": "tern",
+    "bin": "tern.com",
+    "shortcuts": [
+        [
+            "tern.exe",
+            "Tern"
+        ]
+    ],
+    "checkver": {
+        "url": "https://build.stencil.so/api/products/tern/builds",
+        "jsonpath": "$.builds[?(@.channel == 'stable')]",
+        "regex": "\"id\":\"(?<build>[^\"]+)\",\"product\":\"tern\",\"version\":\"(?<version>[^\"]+)\""
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://build.stencil.so/d/tern/$matchBuild/Tern-$version-windows-x86_64.zip",
+                "hash": {
+                    "url": "https://build.stencil.so/api/products/tern/builds",
+                    "jsonpath": "$.builds[0].files[?(@.name == 'Tern-$version-windows-x86_64.zip')].sha256"
+                }
+            },
+            "arm64": {
+                "url": "https://build.stencil.so/d/tern/$matchBuild/Tern-$version-windows-arm64.zip",
+                "hash": {
+                    "url": "https://build.stencil.so/api/products/tern/builds",
+                    "jsonpath": "$.builds[0].files[?(@.name == 'Tern-$version-windows-arm64.zip')].sha256"
+                }
+            }
+        }
+    }
+}
